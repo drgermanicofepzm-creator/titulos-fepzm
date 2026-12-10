@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta de grupos · Exámenes a Título de Suficiencia · FEPZM</title>
+  <meta name="description" content="Busca tu materia, profesor y grupo para inscribirte a los exámenes a Título de Suficiencia de la Facultad de Estudios Profesionales Zona Media.">
+  <meta name="theme-color" content="#003b71">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#buscador">Ir al buscador</a>
+
+  <header class="encabezado">
+    <div class="encabezado__interior">
+      <!--
+        ESPACIO PARA EL LOGOTIPO
+        Para poner tu logotipo, copia la imagen a esta carpeta (por ejemplo logo.png)
+        y reemplaza el <div class="logo">…</div> de abajo por:
+        <img class="logo" src="logo.png" alt="Logotipo de la Facultad">
+      -->
+      <div class="logo" aria-hidden="true">Logo</div>
+      <div>
+        <p class="encabezado__facultad">Facultad de Estudios Profesionales Zona Media · UASLP</p>
+        <h1 class="encabezado__titulo">Exámenes a Título de Suficiencia</h1>
+        <p class="encabezado__ciclo" id="ciclo-encabezado">Consulta tu materia, profesor y grupo</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section class="buscador" id="buscador" aria-labelledby="titulo-buscador">
+      <h2 id="titulo-buscador" class="solo-lector">Busca tu materia</h2>
+      <form class="buscador__form" role="search" onsubmit="return false">
+        <label for="busqueda" class="buscador__etiqueta">Escribe la materia, el profesor, el grupo o la clave</label>
+        <div class="buscador__caja">
+          <svg class="buscador__icono" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+          <input type="search" id="busqueda" class="buscador__entrada" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Ej.: diseño mecánico" aria-describedby="ayuda-busqueda">
+          <button type="button" class="buscador__limpiar" id="limpiar" hidden aria-label="Borrar búsqueda">×</button>
+        </div>
+        <p id="ayuda-busqueda" class="buscador__ayuda">Sin importar acentos ni mayúsculas. Puedes escribir varias palabras.</p>
+
+        <div class="filtros">
+          <div class="filtro">
+            <label for="filtro-grupo">Grupo</label>
+            <select id="filtro-grupo">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div class="filtro">
+            <label for="filtro-dia">Día de clase</label>
+            <select id="filtro-dia">
+              <option value="">Todos</option>
+              <option value="L">Lunes</option>
+              <option value="M">Martes</option>
+              <option value="Mi">Miércoles</option>
+              <option value="J">Jueves</option>
+              <option value="V">Viernes</option>
+              <option value="S">Sábado</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div class="disposicion">
+      <section class="resultados" aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados" class="solo-lector">Resultados</h2>
+        <p id="estado" class="resultados__estado" role="status" aria-live="polite"></p>
+
+        <div id="ayuda-inicial" class="ayuda-inicial">
+          <h3>¿Cómo usar esta página?</h3>
+          <ol>
+            <li>Escribe arriba el nombre de tu materia (o del profesor).</li>
+            <li>Busca la tarjeta con <strong>tu profesor y tu horario</strong>.</li>
+            <li>Usa los botones <strong>Copiar</strong> y pega cada dato en el formulario de inscripción. Así se escriben exactamente igual que en el sistema.</li>
+          </ol>
+        </div>
+
+        <div id="lista" class="lista"></div>
+        <button type="button" id="ver-mas" class="boton boton--secundario ver-mas" hidden>Ver más resultados</button>
+
+        <div id="sin-resultados" class="sin-resultados" hidden>
+          <p><strong>No encontramos esa materia.</strong> Revisa la ortografía o escribe a
+            <a href="mailto:secretaria.escolar@uzm.uaslp.mx">secretaria.escolar@uzm.uaslp.mx</a></p>
+        </div>
+        <p id="error-carga" class="sin-resultados" hidden></p>
+      </section>
+
+      <aside class="fechas" aria-labelledby="titulo-fechas">
+        <h2 id="titulo-fechas" class="fechas__titulo">Fechas clave</h2>
+        <dl class="fechas__lista">
+          <div><dt>Pago</dt><dd>14 al 16 de diciembre</dd></div>
+          <div><dt>Inscripción</dt><dd>14 al 17 de diciembre<br><span class="fechas__nota">Cierra el 17 a las 12:00&nbsp;h</span></dd></div>
+          <div><dt>Exámenes</dt><dd>17 y 18 de diciembre</dd></div>
+        </dl>
+        <ul class="avisos">
+          <li><strong>Llena un formulario por cada examen.</strong></li>
+          <li>Antes de pagar revisa tu Kárdex: si tu calificación es <strong>ER</strong>, <strong>RM</strong> o <strong>LR</strong> no puedes presentar.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p id="pie-datos">Datos del ciclo — · actualizados el —</p>
+    <p>Dudas: <a href="mailto:secretaria.escolar@uzm.uaslp.mx">secretaria.escolar@uzm.uaslp.mx</a></p>
+  </footer>
+
+  <div class="barra-formulario">
+    <a class="boton boton--dorado" href="https://u.uaslp.mx/titulosFEPZM" target="_blank" rel="noopener">
+      Ir al formulario de inscripción
+      <span class="solo-lector">(se abre en una pestaña nueva)</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
+    </a>
+  </div>
+
+  <div id="aviso-copiado" class="aviso-copiado" role="status" aria-live="assertive"></div>
+
+  <noscript><p class="sin-resultados">Esta página necesita JavaScript activado para buscar los grupos.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
